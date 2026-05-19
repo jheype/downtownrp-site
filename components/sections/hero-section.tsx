@@ -43,30 +43,50 @@ export function HeroSection() {
       }
 
       if (titleLine1Ref.current) {
-        gsap.set(titleLine1Ref.current, { clipPath: 'inset(0 100% 0 0)', opacity: 0, x: -40 })
+        gsap.set(titleLine1Ref.current, {
+          clipPath: 'inset(-40px -80px -40px 100%)',
+          opacity: 0,
+          x: -40,
+        })
+
         tl.to(
           titleLine1Ref.current,
           {
-            clipPath: 'inset(0 0% 0 0)',
+            clipPath: 'inset(-40px -80px -40px 0px)',
             opacity: 1,
             x: 0,
             duration: 1,
             ease: 'power3.inOut',
+            onComplete: () => {
+              if (titleLine1Ref.current) {
+                gsap.set(titleLine1Ref.current, { clipPath: 'none' })
+              }
+            },
           },
           0.5
         )
       }
 
       if (titleLine2Ref.current) {
-        gsap.set(titleLine2Ref.current, { clipPath: 'inset(0 0 0 100%)', opacity: 0, x: 40 })
+        gsap.set(titleLine2Ref.current, {
+          clipPath: 'inset(-60px -100px -100px 100%)',
+          opacity: 0,
+          x: 40,
+        })
+
         tl.to(
           titleLine2Ref.current,
           {
-            clipPath: 'inset(0 0 0 0%)',
+            clipPath: 'inset(-60px -100px -100px 0px)',
             opacity: 1,
             x: 0,
             duration: 1,
             ease: 'power3.inOut',
+            onComplete: () => {
+              if (titleLine2Ref.current) {
+                gsap.set(titleLine2Ref.current, { clipPath: 'none' })
+              }
+            },
           },
           0.7
         )
@@ -234,11 +254,18 @@ export function HeroSection() {
           <ServerStatusWidget />
         </div>
 
-        <h1 className="font-[var(--font-bebas)] text-[clamp(4rem,15vw,12rem)] leading-[0.9] tracking-tight text-foreground mb-6">
-          <span ref={titleLine1Ref} className="block will-change-transform">
+        <h1 className="font-[var(--font-bebas)] text-[clamp(4rem,15vw,12rem)] leading-none tracking-tight text-foreground mb-6 overflow-visible">
+          <span
+            ref={titleLine1Ref}
+            className="block will-change-transform overflow-visible px-6 -mx-6 pt-4 -mt-4 pb-2"
+          >
             DOWNTOWN
           </span>
-          <span ref={titleLine2Ref} className="block text-primary neon-glow will-change-transform">
+
+          <span
+            ref={titleLine2Ref}
+            className="block text-primary neon-glow will-change-transform overflow-visible px-10 -mx-10 pt-8 -mt-8 pb-10"
+          >
             RP
           </span>
         </h1>
